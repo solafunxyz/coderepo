@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sol-yellow: #FFD700;
+  --color-sol-green: #00FF88;
+  --color-sol-dark: #0a0a0a;
+
+  --image-hero-gradient: radial-gradient(circle at center, rgba(0,255,136,0.1) 0%, transparent 70%);
+  --image-game-gradient: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%);
+  --shadow-neon: 0 0 20px #00FF88;
+  --shadow-neon-hover: 0 0 40px #00FF88;
+}
+
+:root {
+  color-scheme: dark;
+  --font-display: "Orbitron", "Rajdhani", "Exo 2", "Trebuchet MS", "Segoe UI", sans-serif;
+  --h2-purple: #9945ff;
+  --h2-green: #00FF41;
+  --h2-cyan: #00FFFF;
+  --h2-dark: #080814;
+  --h2-dark2: #0e0e20;
+  --h2-dark3: #141428;
+  --h2-card: #111125;
+  --h2-border: rgba(153, 69, 255, 0.2);
+  --h2-border-green: rgba(20, 241, 149, 0.2);
+  --h2-muted: #6b6b8a;
+  --h2-yellow: #FFF000;
+  --h2-white: #e4e7ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-display);
+  background: linear-gradient(135deg, #000428 0%, #004e92 50%, #0a0a0a 100%);
+  @apply bg-[#0a0a0a] text-white min-h-screen overflow-x-hidden;
+}
+
+a {
+  color: inherit;
+}
+
+.home2-root .h2-fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.home2-root .h2-fade-up.h2-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home2-root .h2-powerup-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--powerup-border, var(--h2-purple));
+  transition: width 0.3s;
+}
+
+.home2-root .h2-powerup-card:hover::before {
+  width: 6px;
+  background: var(--powerup-border, var(--h2-green));
+}
+
+.home2-root .h2-nav-link {
+  color: var(--h2-muted) !important;
+}
+
+.home2-root .h2-nav-link:hover {
+  color: var(--h2-green) !important;
+  text-shadow: 0 0 14px rgba(20, 241, 149, 0.98), 0 0 24px rgba(20, 241, 149, 0.65);
+}
+
+.home2-root .h2-footer-link {
+  color: var(--h2-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.home2-root .h2-footer-link:hover {
+  color: var(--h2-cyan);
+  text-shadow: 0 0 16px rgba(0, 255, 255, 0.98), 0 0 28px rgba(0, 255, 255, 0.68);
+}
+
+.home2-root .h2-cta-primary {
+  background: #EAB308 !important;
+  color: #000 !important;
+  box-shadow: none;
+  filter: none;
+  display: inline-block;
+}
+
+/* Wrapper that carries the glow — clip-path is on the button, not the wrapper,
+   so drop-shadow renders outside the clipped shape and stays visible */
+.home2-root .h2-cta-primary-wrap {
+  display: inline-block;
+  transition: filter 0.2s ease;
+}
+
+.home2-root .h2-cta-primary-wrap:hover {
+  filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.9))
+}
+
+.home2-root .h2-cta-primary-nav {
+  padding: 10px 24px;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.home2-root .h2-cta-primary-section {
+  padding: 16px 36px;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+
+.home2-root .h2-cta-secondary-wrap {
+  display: inline-block;
+  transition: filter 0.2s ease;
+}
+
+.home2-root .h2-cta-secondary-wrap:hover {
+  filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.9))
+          /* drop-shadow(0 0 24px rgba(0, 255, 255, 0.6)); */
+}
+
+/* Outer border layer */
+.home2-root .h2-cta-secondary-border {
+  display: inline-block;
+  background: #00FFFF;
+  padding: 1.5px;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+
+.home2-root .h2-cta-secondary-border-nav {
+clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+/* Inner fill layer — transparent bg to show through */
+.home2-root .h2-cta-secondary {
+  display: block;
+  background: transparent;
+  color: #000 !important;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.home2-root .h2-cta-secondary-border-nav .h2-cta-secondary {
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.home2-root .h2-cta-secondary-wrap:hover .h2-cta-secondary {
+  background: rgba(0, 255, 255, 0.08);
+}
+
+.home2-root .h2-journey-point {
+  transition: padding-left 0.2s;
+}
+
+.home2-root .h2-journey-point:hover {
+  padding-left: 8px;
+}
+
+.h2-desc-text {
+  font-family: var(--font-press-start), "Press Start 2P", monospace;
+}
+
+.play-cta-glow-wrap {
+  display: inline-block;
+  transition: filter 0.2s ease;
+}
+
+.play-cta-glow-wrap:hover {
+  filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.9));
+}
+
+.home2-root .h2-step::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00FF41 0%, #00FFFF 50%, #FF0055 100%);
+  transition: width 0.3s ease;
+}
+
+.home2-root .h2-step:hover::after {
+  width: 100%;
+}
+
+.home2-root .h2-outline {
+  -webkit-text-stroke: 1px rgba(240, 238, 255, 0.25);
+  color: transparent;
+}
+
+.home2-root .h2-ring {
+  animation: h2-spin 20s linear infinite;
+}
+
+.home2-root .h2-ring-reverse {
+  animation: h2-spin 15s linear infinite reverse;
+}
+
+@keyframes h2-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes h2-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes h2-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
